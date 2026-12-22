@@ -384,7 +384,6 @@ button, input, textarea, select {
   height: 5px;
   border-radius: 999px;
   background: var(--status-text);
-  opacity: 0.25;
   transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.25s ease;
 }
 
