@@ -1,0 +1,19 @@
+{
+  "name": "莓莓兔",
+  "short_name": "莓莓兔",
+  "description": "莓莓兔小手机 (BerryBun)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F6F7",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
