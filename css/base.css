@@ -1,0 +1,578 @@
+/* ==========================================================================
+   1. Design Tokens & System Typography (Zero External Fonts, Zero Emojis)
+   ========================================================================== */
+:root {
+  --font-sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --font-scale: 1;
+  --accent: #3A3A3C;
+  --accent-soft: rgba(58, 58, 60, 0.09);
+  --danger: #E5484D;
+  --success: #34C759;
+
+  /* Default Theme: 奶霜纯白 (Minimalist Ins Creamy White) */
+  --bg-outer: #ECECEE;
+  --bg-app: #F6F6F7;
+  --bg-card: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-glass: rgba(255, 255, 255, 0.68);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --bg-input: #ECECEF;
+  --text-primary: #262628;
+  --text-secondary: #8A8A8E;
+  --text-tertiary: #B5B5BA;
+  --hairline: rgba(60, 60, 67, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.035);
+  --shadow-md: 0 8px 26px rgba(0, 0, 0, 0.055);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.12);
+  --status-text: #1C1C1E;
+
+  /* Chat & Desktop Tokens */
+  --user-bubble-bg: #2C2C2E;
+  --user-bubble-text: #FFFFFF;
+  --ai-bubble-bg: #FFFFFF;
+  --ai-bubble-text: #262628;
+  --bubble-radius: 18px;
+  --dock-opacity: 0.70;
+  --wp-blur: 0px;
+  --wp-dim: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+input, textarea, .selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sys);
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font-family: var(--font-sys);
+  color: inherit;
+}
+
+/* ==========================================================================
+   2. Responsive iPhone Shell
+   ========================================================================== */
+.stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.phone-frame {
+  position: relative;
+  width: 393px;
+  max-width: 100%;
+  height: 852px;
+  max-height: calc(100dvh - 32px);
+  border-radius: 48px;
+  background: var(--bg-app);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.38) inset,
+    0 0 0 8px #1D1D1F,
+    0 0 0 9.5px rgba(255, 255, 255, 0.16),
+    0 30px 76px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 500px) {
+  .stage { padding: 0; }
+  .phone-frame {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ==========================================================================
+   3. Desktop Wallpaper (Default Pure White)
+   ========================================================================== */
+.wallpaper-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.wallpaper-bg {
+  position: absolute;
+  inset: -18px;
+  background-color: #FFFFFF;
+  background-size: cover;
+  background-position: center;
+  filter: blur(var(--wp-blur));
+  transition: filter 0.25s ease;
+}
+
+.wallpaper-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--wp-dim));
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   4. Independent Top Status Bar (iOS Proportions & Unified Color)
+   ========================================================================== */
+.status-bar {
+  position: relative;
+  z-index: 60;
+  height: 45px;
+  padding: 4px 26px 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--status-text);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.status-time {
+  min-width: 50px;
+  height: 13px;
+  line-height: 13px;
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 6.5px;
+  height: 13px;
+}
+
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.battery-pct {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-right: 1px;
+}
+
+.battery-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  position: relative;
+}
+
+.battery-body {
+  position: relative;
+  width: 26px;
+  height: 13px;
+  border-radius: 4.2px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.battery-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4.2px;
+  border: 1.3px solid currentColor;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 85%;
+  border-radius: 2.1px;
+  background: currentColor;
+  transition: width 0.35s ease, background-color 0.3s ease;
+}
+
+.battery-wrap.low .battery-fill {
+  background: var(--danger);
+}
+
+@keyframes chargeGlow {
+  0%, 100% { filter: brightness(1); box-shadow: 0 0 0 rgba(52, 199, 89, 0); }
+  50% { filter: brightness(1.14); box-shadow: 0 0 6px rgba(52, 199, 89, 0.55); }
+}
+
+.battery-wrap.charging .battery-fill {
+  background: var(--success);
+  animation: chargeGlow 2.2s infinite ease-in-out;
+}
+
+.battery-cap {
+  width: 1.8px;
+  height: 4.4px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+  opacity: 0.38;
+}
+
+.battery-bolt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-56%, -50%);
+  width: 10px;
+  height: 10px;
+  display: none;
+  color: #FFFFFF;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.45));
+}
+
+.battery-wrap.charging .battery-bolt {
+  display: block;
+}
+
+/* ==========================================================================
+   5. App Layer, Standard Header & Home Indicator
+   ========================================================================== */
+.app-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  padding-top: 45px;
+  padding-bottom: 22px;
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.app-layer.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app-header {
+  height: 48px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid var(--hairline);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.nav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 6px 6px 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-back-btn:active { opacity: 0.55; }
+
+.app-title-wrap {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.app-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 64px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.icon-btn:active { background: var(--bg-input); }
+
+.app-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  font-size: calc(15px * var(--font-scale));
+}
+
+.home-indicator-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.home-indicator-pill {
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  opacity: 0.25;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.home-indicator-area:active .home-indicator-pill {
+  opacity: 0.55;
+  transform: scaleX(0.95);
+}
+
+/* ==========================================================================
+   6. Shared iOS UI Primitives (Worldbook, Appearance, Settings)
+   ========================================================================== */
+.ios-section { padding: 14px 14px 4px; }
+
+.ios-section-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0 14px 6px;
+}
+
+.ios-group {
+  background: var(--bg-card);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ios-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  min-height: 46px;
+  position: relative;
+}
+
+.ios-row + .ios-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15px;
+  right: 0;
+  height: 0.5px;
+  background: var(--hairline);
+}
+
+.ios-row.clickable { cursor: pointer; }
+.ios-row.clickable:active { background: var(--bg-input); }
+.ios-row-label { font-size: 14.5px; color: var(--text-primary); flex-shrink: 0; }
+.ios-row-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.ios-row-value { font-size: 13.5px; color: var(--text-secondary); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ios-switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
+.ios-switch input { opacity: 0; width: 0; height: 0; }
+.ios-switch-track {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: rgba(120, 120, 128, 0.25);
+  transition: background 0.22s ease; cursor: pointer;
+}
+.ios-switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px;
+  border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ios-switch input:checked + .ios-switch-track { background: var(--success); }
+.ios-switch input:checked + .ios-switch-track::after { transform: translateX(20px); }
+
+.ios-input, .ios-textarea, .ios-select {
+  width: 100%; border: none; outline: none;
+  background: var(--bg-input); color: var(--text-primary);
+  border-radius: 11px; padding: 10px 12px; font-size: 14px;
+}
+.ios-textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+
+.ios-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 12px; border: none;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+.ios-btn:active { opacity: 0.78; transform: scale(0.98); }
+.ios-btn-primary { background: var(--accent); color: #FFFFFF; }
+.ios-btn-secondary { background: var(--bg-input); color: var(--text-primary); }
+.ios-btn-danger { background: rgba(229, 72, 77, 0.11); color: var(--danger); }
+.ios-btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+.ios-slider { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+.empty-card {
+  margin: 0 14px;
+  padding: 54px 24px;
+  background: var(--bg-card);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.empty-icon-circle {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.empty-title { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+
+.filter-pills { display: flex; gap: 8px; padding: 10px 14px 6px; overflow-x: auto; scrollbar-width: none; }
+.filter-pills::-webkit-scrollbar { display: none; }
+.filter-pill { padding: 6px 12px; border-radius: 999px; border: none; background: var(--bg-input); color: var(--text-secondary); font-size: 12.5px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.filter-pill.active { background: var(--accent); color: #FFFFFF; }
+
+.wb-card { background: var(--bg-card); border-radius: 18px; padding: 13px 15px; margin: 0 14px 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px; cursor: pointer; }
+.wb-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wb-card-title { font-size: 15px; font-weight: 600; }
+.wb-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.wb-tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--bg-input); color: var(--text-secondary); }
+.wb-tag.always { background: var(--accent-soft); color: var(--text-primary); font-weight: 600; }
+.wb-preview { font-size: 13px; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+
+/* ==========================================================================
+   7. Modals, Dialogs & Dynamic-Island Toast
+   ========================================================================== */
+.modal-backdrop {
+  position: absolute; inset: 0; z-index: 90;
+  background: rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.modal-sheet {
+  width: 100%; max-height: 88%; background: var(--bg-app);
+  border-radius: 24px 24px 0 0; display: flex; flex-direction: column;
+  overflow: hidden; transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-backdrop.open .modal-sheet { transform: translateY(0); }
+
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: var(--bg-card);
+  border-bottom: 0.5px solid var(--hairline); flex-shrink: 0;
+}
+.modal-title { font-size: 15.5px; font-weight: 600; }
+.modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+
+.dialog-backdrop {
+  position: absolute; inset: 0; z-index: 100;
+  background: rgba(0, 0, 0, 0.36);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease;
+}
+.dialog-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.dialog-card {
+  width: 280px; background: var(--bg-glass-strong);
+  backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+  border-radius: 18px; overflow: hidden; text-align: center; box-shadow: var(--shadow-lg);
+}
+.dialog-content { padding: 20px 16px 16px; }
+.dialog-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.dialog-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
+.dialog-actions { display: flex; border-top: 0.5px solid var(--hairline); }
+.dialog-btn { flex: 1; padding: 12px; border: none; background: transparent; font-size: 15px; font-weight: 500; color: var(--accent); cursor: pointer; }
+.dialog-btn + .dialog-btn { border-left: 0.5px solid var(--hairline); }
+.dialog-btn.danger { color: var(--danger); font-weight: 600; }
+
+.toast {
+  position: absolute; top: 52px; left: 50%;
+  transform: translateX(-50%) translateY(-12px) scale(0.94);
+  z-index: 120; padding: 8px 16px; border-radius: 999px;
+  background: #1C1C1E; color: #F2F2F7;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  font-size: 12.5px; font-weight: 500; white-space: nowrap;
+  max-width: 86%; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
