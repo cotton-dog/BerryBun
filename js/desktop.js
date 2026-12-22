@@ -51,6 +51,54 @@ export function initBattery() {
 /* ==========================================================================
    Appearance Application
    ========================================================================== */
+// 自动检测壁纸亮度，切换深浅色文字
+function updateDesktopTextContrast(imgSrc, dimPct) {
+  const root = document.documentElement.style;
+  const apply = (isDark) => {
+    const color = isDark ? '#FFFFFF' : '#1C1C1E';
+    const labelColor = isDark ? '#FFFFFF' : '#262628';
+    const shadow = isDark ? '0 1px 4px rgba(0, 0, 0, 0.55)' : 'none';
+    root.setProperty('--status-text', color);
+    root.setProperty('--desktop-label-color', labelColor);
+    root.setProperty('--desktop-text-shadow', shadow);
+    const home = document.getElementById('homeScreen');
+    if (home) home.classList.toggle('dark-wallpaper', isDark);
+  };
+
+  if (!imgSrc) {
+    // 默认纯白壁纸：只有压暗超过 35% 才变白字
+    apply((dimPct || 0) >= 35);
+    return;
+  }
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 40;
+      canvas.height = 40;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 40, 40);
+      const data = ctx.getImageData(0, 0, 40, 40).data;
+      let total = 0;
+      const pixels = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) {
+        // 计算人眼感知亮度 (0~255)
+        total += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      }
+      const avgLum = total / pixels;
+      // 叠加用户设置的壁纸压暗百分比
+      const effectiveLum = avgLum * (1 - (dimPct || 0) / 100);
+      apply(effectiveLum < 145);
+    } catch (e) {
+      apply(false);
+    }
+  };
+  img.onerror = () => apply(false);
+  img.src = imgSrc;
+}
+
 export function applyAppearance() {
   const ap = state.appearance;
   document.documentElement.removeAttribute('data-theme');
@@ -77,8 +125,10 @@ export function applyAppearance() {
     home.classList.remove('icon-style-card', 'icon-style-glass', 'icon-style-solid');
     home.classList.add('icon-style-' + (ap.iconStyle || 'card'));
   }
-}
 
+  // 自动根据壁纸亮度和压暗值切换文字颜色
+  updateDesktopTextContrast(ap.customHomeWp, ap.wpDim);
+}
 /* ==========================================================================
    Multi-Page 4x6 Desktop, Swipe Navigation & Cross-Page Drag
    ========================================================================== */
