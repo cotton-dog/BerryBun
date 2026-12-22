@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>莓莓兔 · BerryBun</title>
+
+  <!-- PWA Meta & Manifest -->
+  <meta name="application-name" content="莓莓兔" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="莓莓兔" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/desktop.css" />
+  <link rel="stylesheet" href="./css/chat.css" /><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/splash.css" />
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Wallpaper Layer -->
+      <div class="wallpaper-layer">
+        <div class="wallpaper-bg" id="wallpaperBg"></div>
+        <div class="wallpaper-dim"></div>
+      </div>
+
+      <!-- Independent Real-Time Status Bar -->
+      <header class="status-bar" id="statusBar">
+        <div class="status-time" id="statusTime">09:41</div>
+        <div class="status-right">
+          <span class="status-icon" aria-label="信号">
+            <svg width="17" height="11" viewBox="0 192 1024 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 588.8m64 0l51.2 0q64 0 64 64l0 115.2q0 64-64 64l-51.2 0q-64 0-64-64l0-115.2q0-64 64-64Z"></path>
+              <path d="M281.6 473.6m64 0l51.2 0q64 0 64 64l0 230.4q0 64-64 64l-51.2 0q-64 0-64-64l0-230.4q0-64 64-64Z"></path>
+              <path d="M563.2 332.8m64 0l51.2 0q64 0 64 64l0 371.2q0 64-64 64l-51.2 0q-64 0-64-64l0-371.2q0-64 64-64Z"></path>
+              <path d="M844.8 192m64 0l51.2 0q64 0 64 64l0 512q0 64-64 64l-51.2 0q-64 0-64-64l0-512q0-64 64-64Z"></path>
+            </svg>
+          </span>
+          <span class="status-icon" aria-label="无线局域网">
+            <svg width="16" height="11.5" viewBox="60 192 904 642" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M512 192c-163 0-326 67.2-443 176.6-6.6 6-6.8 16.2-0.6 22.8l53.4 55.8c6.2 6.6 16.6 6.8 23.2 0.6 46.6-43.2 99.8-77.6 158.6-102 66-27.6 136.2-41.4 208.6-41.4s142.6 14 208.6 41.4c58.8 24.6 112 58.8 158.6 102 6.6 6.2 17 6 23.2-0.6l53.4-55.8c6.2-6.4 6-16.6-0.6-22.8C838 259.2 675 192 512 192z"></path>
+              <path d="M226.4 555l57.2 56.6c6.2 6 16 6.4 22.4 0.6 56.6-50.2 129.2-77.8 205.8-77.8s149.2 27.4 205.8 77.8c6.4 5.8 16.2 5.4 22.4-0.6l57.2-56.6c6.6-6.6 6.4-17.2-0.6-23.4-75-67.8-175.2-109.2-285-109.2s-210 41.4-285 109.2c-6.6 6.2-6.8 16.8-0.2 23.4zM512 648.4c-46.8 0-89.2 19.6-118.8 51-6 6.4-5.8 16.2 0.4 22.4l106.8 105.4c6.4 6.4 16.8 6.4 23.2 0l106.8-105.4c6.2-6.2 6.4-16 0.4-22.4-29.6-31.2-72-51-118.8-51z"></path>
+            </svg>
+          </span>
+          <span class="battery-pct" id="statusBatteryPct" style="display:none;">100%</span>
+          <div class="battery-wrap" id="batteryWrap" title="电量">
+            <div class="battery-body">
+              <div class="battery-fill" id="batteryFill"></div>
+            </div>
+            <div class="battery-cap"></div>
+            <svg class="battery-bolt" viewBox="0 0 12 12" fill="currentColor">
+              <path d="M7.2 0.5L2.4 6.6H5.8L4.8 11.5L9.6 5.4H6.2L7.2 0.5Z"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Multi-Page 4x6 Home Screen -->
+      <main class="home-screen" id="homeScreen">
+        <div class="home-edit-bar">
+          <button class="edit-done-btn" id="editDoneBtn" type="button">完成</button>
+        </div>
+
+        <div class="pages-viewport" id="pagesViewport">
+          <div class="pages-track" id="pagesTrack"></div>
+        </div>
+
+        <!-- Real Multi-Page Indicator Dots -->
+        <div class="page-dots-wrap">
+          <div class="page-dots-pill" id="pageDotsPill"></div>
+        </div>
+
+        <!-- Frosted Glass Dock -->
+        <div class="dock-wrap">
+          <div class="dock" id="dock"></div>
+        </div>
+      </main>
+
+      <!-- Active App Layer -->
+      <section class="app-layer" id="appLayer" aria-hidden="true"></section>
+
+      <!-- Bottom Sheet Modal -->
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-sheet" id="modalSheet"></div>
+      </div>
+
+      <!-- Center Confirmation Dialog -->
+      <div class="dialog-backdrop" id="dialogBackdrop">
+        <div class="dialog-card" id="dialogCard"></div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"></div>
+
+      <!-- Bottom iOS Home Indicator -->
+      <div class="home-indicator-area" id="homeIndicator" title="返回桌面">
+        <div class="home-indicator-pill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
