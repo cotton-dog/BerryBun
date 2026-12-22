@@ -154,7 +154,6 @@ button, input, textarea, select {
   letter-spacing: 0;
   flex-shrink: 0;
   pointer-events: none;
-text-shadow:var(--desktop-text-shadow, none);
   transition: color 0.25s ease;
 }
 
@@ -384,9 +383,9 @@ text-shadow:var(--desktop-text-shadow, none);
   width: 134px;
   height: 5px;
   border-radius: 999px;
-  background: var(--text-primary);
+  background: var(--status-text);
   opacity: 0.25;
-  transition: opacity 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.25s ease;
 }
 
 .home-indicator-area:active .home-indicator-pill {
